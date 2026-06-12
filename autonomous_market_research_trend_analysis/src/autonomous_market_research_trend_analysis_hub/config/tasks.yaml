@@ -1,0 +1,55 @@
+
+real_time_market_data_collection:
+  description: Conduct comprehensive real-time market research for {market_sector},
+    focusing on current market conditions, key performance indicators, stock movements,
+    and emerging trends. Search for latest market data, financial reports, earnings
+    announcements, and industry developments. Analyze trading volumes, price movements,
+    and market sentiment indicators.
+  expected_output: A detailed real-time market intelligence report containing current
+    market metrics, key performance indicators, notable price movements, trading volumes,
+    and identified trends for {market_sector}. Include timestamps and source attribution
+    for all data points.
+  agent: real_time_market_intelligence_specialist
+news_sentiment_trend_analysis:
+  description: Monitor and analyze the latest news coverage, press releases, and media
+    sentiment for {market_sector}. Search for breaking news, regulatory announcements,
+    industry reports, and analyst opinions. Evaluate the sentiment tone, credibility
+    of sources, and potential market impact of each news item. Identify emerging narratives
+    and sentiment shifts.
+  expected_output: A comprehensive news sentiment analysis report with categorized
+    news items, sentiment scores, source credibility ratings, and assessment of potential
+    market impact. Include trending topics, emerging narratives, and sentiment trend
+    analysis for {market_sector}.
+  agent: news_sentiment_analysis_expert
+competitive_landscape_monitoring:
+  description: Research and analyze competitive activities within {market_sector}
+    using targeted search queries to find recent corporate announcements, product
+    launches, strategic partnerships, earnings reports, and competitive positioning.
+    Search for major companies in the sector, new market entrants, and industry developments.
+    Focus on publicly available information from news sources, press releases, and
+    industry reports.
+  expected_output: A detailed competitive intelligence report covering key competitor
+    activities, new market developments, strategic moves, product launches, and partnership
+    announcements in {market_sector}. Include competitive positioning analysis and
+    identified opportunities or threats.
+  agent: competitive_intelligence_researcher
+strategic_market_analysis_report:
+  description: Synthesize insights from real-time market data, news sentiment analysis,
+    and competitive intelligence to create a comprehensive strategic analysis report
+    for {market_sector}. Focus and organize the findings (prioritizing financial stats,
+    technical specs, or risk factors) based on the target persona: {persona}. Identify
+    key trends, opportunities, risks, and strategic recommendations.
+  expected_output: A comprehensive strategic market analysis report in markdown format
+    tailored to the {persona} persona, containing an executive summary, key findings,
+    trend analysis, risk assessment, competitive landscape, and specific actionable recommendations.
+  agent: strategic_research_synthesizer
+  context:
+  - real_time_market_data_collection
+  - news_sentiment_trend_analysis
+  - competitive_landscape_monitoring
+generate_infographic_visual:
+  description: Parse the finalized strategic market analysis report for {market_sector} to extract key numerical statistics (such as CAGR, market valuation, segment shares, and competitor standings). Format this extracted data into a structured JSON object. The JSON must contain key-value pairs representing metrics and values, segment market shares, and a list of top competitors. Do NOT include markdown tags, code blocks, or extra text; only return the raw JSON object.
+  expected_output: A raw JSON string containing keys for 'market_sector', 'cagr', 'market_size', 'region', 'segments' (a dict of segment names to percentages), and 'competitors' (a list of top competitor names).
+  agent: infographic_generator
+  context:
+  - strategic_market_analysis_report

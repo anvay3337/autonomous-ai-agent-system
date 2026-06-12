@@ -1,0 +1,25 @@
+[project]
+name = "autonomous_market_research_trend_analysis_hub"
+version = "0.1.0"
+description = "autonomous_market_research_trend_analysis_hub using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[litellm,tools]==1.4.1",
+    "langchain-groq>=1.1.2",
+]
+
+[project.scripts]
+autonomous_market_research_trend_analysis_hub = "autonomous_market_research_trend_analysis_hub.main:run"
+run_crew = "autonomous_market_research_trend_analysis_hub.main:run"
+train = "autonomous_market_research_trend_analysis_hub.main:train"
+replay = "autonomous_market_research_trend_analysis_hub.main:replay"
+test = "autonomous_market_research_trend_analysis_hub.main:test"
+run_with_trigger = "autonomous_market_research_trend_analysis_hub.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
